@@ -1,4 +1,4 @@
-Welcome to the ctci wiki (a work in progress)!
+Welcome to the CTCI wiki (a work in progress)!
 
 **abstract data type:** describes the properties and functionality of some concept (e.g., stack or queue) without describing the implementation.
 
@@ -32,3 +32,35 @@ Linear vs non linear data structures
 what is OOP?
 what is inheritance?
 what is a data structure?
+
+Polymorphism
+
+Aggregation vs Composition and when to use which
+
+SOLID principles
+
+interface vs abstract class and when to use which
+
+SQL basic commands, types of joins
+
+Kafka
+
+Spring Boot
+
+Dependency Injection
+
+REST and RESTful APIs (Representational State Transfer)
+
+NoSQL vs SQL and when to use which
+
+Docker (what is it, image vs container, etc..)
+
+session vs cookies (https://stackoverflow.com/questions/6253633/cookies-vs-sessions)
+
+local storage vs cookies (https://stackoverflow.com/questions/3220660/local-storage-vs-cookies)
+
+mutex, barrier, semaphore, etc...
+
+Microservices
+
+Angular main concepts (Components, Templates, Directives, Dependency Injection)
