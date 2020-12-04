@@ -64,3 +64,5 @@ mutex, barrier, semaphore, etc...
 Microservices
 
 Angular main concepts (Components, Templates, Directives, Dependency Injection)
+
+MVVM (https://stackoverflow.com/questions/36950582/angular-design-pattern-mvc-mvvm-or-mv?rq=1)
