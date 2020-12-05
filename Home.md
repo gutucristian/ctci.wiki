@@ -66,3 +66,17 @@ Microservices
 Angular main concepts (Components, Templates, Directives, Dependency Injection)
 
 MVVM (https://stackoverflow.com/questions/36950582/angular-design-pattern-mvc-mvvm-or-mv?rq=1)
+
+# Docker
+
+- Docker is a platform to deploy apps
+- Apps are packaged in __containers__ that can be run on any OS
+- Apps run the same regardless of where they're run
+- Docker images are stored in Docker Repositories (e.g., Docker Hub, Amazon ECR)
+- A __Dockerfile__ tells docker how to __build__ a __Docker image__. When a Docker image is run it starts up a Docker __container__ which hosts our application
+
+## Docker vs Virtual Machine
+
+- Virtual machines use "Hypervisor"
+- With Docker resources are shared with the host => we can have many containers on one server
+- Docker uses "Docker Daemon"
