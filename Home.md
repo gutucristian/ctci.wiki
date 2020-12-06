@@ -2,7 +2,7 @@ Welcome to the CTCI wiki (a work in progress)!
 
 **abstract data type:** describes the properties and functionality of some concept (e.g., stack or queue) without describing the implementation.
 
-**abstract class:** an abstract class is a generalization concept. It is a class you invent to only use as a base class for inheritance but not to instantiate objects from.
+**abstract class:** an abstract class is a generalization concept. It is a class you invent to only use as a base class for inheritance but not to instantiate objects from
 
 A subclass can be an instance of any parent class but its type is always whatever class it was declared as. 
 
@@ -33,37 +33,85 @@ what is OOP?
 what is inheritance?
 what is a data structure?
 
-Polymorphism
-
-Aggregation vs Composition and when to use which
-
-SOLID principles
-
-interface vs abstract class and when to use which
-
-SQL basic commands, types of joins
-
-Kafka
-
-Spring Boot
-
-Dependency Injection
-
-REST and RESTful APIs (Representational State Transfer)
-
-NoSQL vs SQL and when to use which
-
-Docker (what is it, image vs container, etc..)
-
 session vs cookies (https://stackoverflow.com/questions/6253633/cookies-vs-sessions)
 
 local storage vs cookies (https://stackoverflow.com/questions/3220660/local-storage-vs-cookies)
 
 mutex, barrier, semaphore, etc...
 
-Microservices
+# Polymorphism
 
-Angular main concepts (Components, Templates, Directives, Dependency Injection)
+- Polymorphism is the ability of an object to take on many forms
+- Any Java object that can pass more than one IS-A test is considered to be polymorphic
+- Behavior enabling runtime choice of method to be invoked 
+- Polymorphism is based on inheritance
+- Two types of polymorphism in Java: __static polymorphism__ and __dynamic polymorphism__
+- __Static polymorphism__ happens at compile time an example is method overloading
+- __Dynamic polymorphism__ happens at runtime an example is method overriding
+
+# Aggregation vs Composition and when to use which
+
+Simple rules:
+
+A “owns” B = Composition : B has no meaning or purpose in the system without A
+A “uses” B = Aggregation : B exists independently (conceptually) from A
+Example:
+
+A Text Editor owns a Buffer (composition). A Text Editor uses a File (aggregation). When the Text Editor is closed, the Buffer is destroyed but the File itself is not destroyed.
+
+Composition is an Association
+
+Aggregation is an Association
+
+Composition is a strong Association (If the life of contained object totally depends on the container object, it is called strong association)
+
+Aggregation is a weak Association (If the life of contained object doesn’t depends on the container object, it is called weak association)
+
+# Interface vs Abstract and when to use which
+
+- A class `implements` an interface
+- A class `extends` an abstract class
+- A class can `extend` only one class but can `implement` any number of interfaces
+- Interface defines a contract that all implementors must follow
+- Abstract classes and interfaces cannot be instantiated
+- An interface can `extend` another interface
+- An abstract class can extends another abstract class or implement an interface
+- All variables in an interface are public and final by default
+- Abstract class may or may not provide an implementation to methods
+
+When to use abstract class:
+- Use an abstract class when you want to share code among several closely related classes 
+- You expect that classes that extend your abstract class have many common methods or fields
+
+When to use interface:
+- You expect that unrelated classes would implement your interface
+SQL basic commands, types of joins
+- You want to specify the behavior of a particular data type, but not concerned about who implements its behavior (e.g., we can have a method that requires an argument of type Database which is an interface that specifies all functionalities of a database instance.. for example, we don't care if instance is MySQL or PostgreSQL all we want to do is call db.close() and the connection should close).
+
+# Kafka
+
+Kafka is a highly scalable fault tolerant and distributed event streaming platform (see more on my Kafka post).
+
+# Spring Boot
+
+# Dependency Injection
+
+# REST and RESTful APIs (Representational State Transfer)
+
+# NoSQL vs SQL and when to use which
+
+# Microservices
+
+Microservices architecture refers to a technique that yields highly scalable, flexible applications by decomposing the application into discrete services that implement specific business functions. Unlike monolithic services which are interlinked and need to be scaled together, microservives are designed to be small and specialized (e.g., what previously used to be a functional call can now be a microservice). The benefit is that these services are "loosely coupled" and can be built, deployed, and scaled independently.
+
+Benefits of microservices:
+- Application components can be built in different programming languages
+- Use of cloud-native function-as-a-service deployment options is possible
+- Isolation, separation of concerns, and loose-coupling enables compartmentalized upgrades and enhancements
+
+# Angular main concepts 
+
+- Components, Templates, Directives, Dependency Injection
 
 MVVM (https://stackoverflow.com/questions/36950582/angular-design-pattern-mvc-mvvm-or-mv?rq=1)
 
