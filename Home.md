@@ -128,3 +128,32 @@ MVVM (https://stackoverflow.com/questions/36950582/angular-design-pattern-mvc-mv
 - Virtual machines use "Hypervisor"
 - With Docker resources are shared with the host => we can have many containers on one server
 - Docker uses "Docker Daemon"
+
+## Runtime vs Compile time
+
+Runtime is when the code is actually running. Compile time is the time when the source code is being converted to executable code.
+
+## SQL joins
+
+- inner join
+- left join
+- right join
+
+## Race condition
+
+A race condition happens when two or more processes are competing for a resource and depending on which process gets access & holds it first the outcome will be different.
+
+A race condition is a situation on concurrent programming where two concurrent threads or processes compete for a resource and the resulting final state depends on who gets the resource first.
+
+## Deadlock
+
+Deadlock happens when two or more processes are holding some resources and trying to acquire some more resources which other processes already hold but are not willing to release until the other process also releases the resources it holds. Thus no progress is made: deadlock.
+
+E.g., consider two processes A and B. A holds a lock on resource X and B holds a lock on resource Y. A needs Y to finish and B needs X to finish, so neither is willing to let go and we are in a deadlock.
+
+In order for deadlock to occur, four conditions must be true:
+
+1. Mutual exclusion - Each resource is either currently allocated to exactly one process or it is available. (Two processes cannot simultaneously control the same resource or be in their critical section).
+2. Hold and Wait - processes currently holding resources can request new resources.
+3. No preemption - Once a process holds a resource, it cannot be taken away by another process or the kernel.
+4. Circular wait - Each process is waiting to obtain a resource which is held by another process.
