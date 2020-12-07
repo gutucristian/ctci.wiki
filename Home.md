@@ -67,6 +67,10 @@ Composition is a strong Association (If the life of contained object totally dep
 
 Aggregation is a weak Association (If the life of contained object doesn’t depends on the container object, it is called weak association)
 
+We call association those relationships whose objects have an independent life cycle where there is __no ownership__ of the objects. Let's take a look at an example of a teacher and a student. Multiple students can be associated with a single teacher, and a single student can be associated with multiple teachers, but both have independent life cycles
+
+https://stackoverflow.com/questions/885937/what-is-the-difference-between-association-aggregation-and-composition
+
 # Interface vs Abstract and when to use which
 
 - A class `implements` an interface
