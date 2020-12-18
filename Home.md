@@ -161,3 +161,17 @@ In order for deadlock to occur, four conditions must be true:
 2. Hold and Wait - processes currently holding resources can request new resources.
 3. No preemption - Once a process holds a resource, it cannot be taken away by another process or the kernel.
 4. Circular wait - Each process is waiting to obtain a resource which is held by another process.
+
+## What is a database index?
+
+A database index is a data structure that improves the speed of data retrieval operations on a database table at the cost of additional writes and storage space to maintain the index data structure. 
+
+Indexes are used to quickly locate data without having to search every row in a database table every time a database table is accessed. Indexes can be created using one or more columns of a database table, providing the basis for both rapid random lookups and efficient access of ordered records.
+
+## Set vs List vs Map
+
+Set: data structure that guarantees no duplicates
+List: linear block in memory, can store primitive types, fixed in size
+Map: key value based data structure, guarantees O(1) look up (average case) can be O(n) in worst case (due to collisions -- when multiple keys may to same "bucket")
+ArrayList: can store non primitive types, fast lookup if you know index, expensive insertion / deletion O(n) because we may have to allocate / deallocate memory and move data around, resizes and shrink automatically for us
+LinkedList: O(1) insert and removal however O(n) lookup
