@@ -41,13 +41,35 @@ mutex, barrier, semaphore, etc...
 
 # Polymorphism
 
-- Polymorphism is the ability of an object to take on many forms
+- From Greek, "polymorphism" means "many forms"
 - Any Java object that can pass more than one IS-A test is considered to be polymorphic
-- Behavior enabling runtime choice of method to be invoked 
+- Exposes a behavior enabling runtime choice of method to be invoked, allowing our code to be more generic
 - Polymorphism is based on inheritance
 - Two types of polymorphism in Java: __static polymorphism__ and __dynamic polymorphism__
 - __Static polymorphism__ happens at compile time an example is method overloading
 - __Dynamic polymorphism__ happens at runtime an example is method overriding
+
+Example:
+
+We are building an animation effect in which we want to have an explosion on the screen. The explosion should be made up of different shapes. We can support this using polymorphism by having a Shape class which has a `draw` method. We will also need a `Square` and `Circle` class that `extend Shape`. Both the `Circle` and `Square` class will override the `draw` implementation from `Shape`. Next we can initialize an `ArrayList` of `Shape` objects and populate it with instances of both `Squares` and `Circles`. This is possible because `Square` and `Circle` are both instances of Shape (`IS A` relationship test). In the rendering section of our code, we can loop through these Shape objects and call the `draw()` method. Due to the power of polymorphism, the correct draw() method will be determined and called at runtime for each instance in our Array (whether it is a `Circle` or `Square`). This is polymorphism and it is powerful because it allows to make our code more generic.
+
+## Primitive type vs Reference type
+
+The basic difference is that **primitive variables store the actual values**, whereas **reference variables store the addresses** of the objects they refer to.
+
+Reference:
+
+- https://stackoverflow.com/questions/8790809/whats-the-difference-between-primitive-and-reference-types
+
+## Pass by value vs pass by reference
+
+Pass by value is when you pass the actual value of the variable (the caller and callee have two independent variables with the same value. If the callee modifies the parameter variable, the effect is not visible to the caller)
+
+Pass by reference is when you pass the memory address to which this variable points (the caller and the callee use the same variable for the parameter. If the callee modifies the parameter variable, the effect is visible to the caller's variable)
+
+Java is pass by value. In the case of primitive types the actual value is passed. When we pass non-primitive types (objects), a new variable is created, and its value is the memory address of the object (or also called pass-references-by-value). 
+
+We can use that value to modify the object to which the memory address points, but if we reassign the variable holding this value to another object, then the original will not point to this new object -- it will still point to the old one since we are just changing the value of the variable that was passed in. 
 
 # Aggregation vs Composition and when to use which
 
