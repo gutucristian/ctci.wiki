@@ -39,38 +39,6 @@ local storage vs cookies (https://stackoverflow.com/questions/3220660/local-stor
 
 mutex, barrier, semaphore, etc...
 
-# Polymorphism
-
-- From Greek, "polymorphism" means "many forms"
-- Any Java object that can pass more than one IS-A test is considered to be polymorphic
-- Exposes a behavior enabling runtime choice of method to be invoked, allowing our code to be more generic
-- Polymorphism is based on inheritance
-- Two types of polymorphism in Java: __static polymorphism__ and __dynamic polymorphism__
-- __Static polymorphism__ happens at compile time an example is method overloading
-- __Dynamic polymorphism__ happens at runtime an example is method overriding
-
-Example:
-
-We are building an animation effect in which we want to have an explosion on the screen. The explosion should be made up of different shapes. We can support this using polymorphism by having a Shape class which has a `draw` method. We will also need a `Square` and `Circle` class that `extend Shape`. Both the `Circle` and `Square` class will override the `draw` implementation from `Shape`. Next we can initialize an `ArrayList` of `Shape` objects and populate it with instances of both `Squares` and `Circles`. This is possible because `Square` and `Circle` are both instances of Shape (`IS A` relationship test). In the rendering section of our code, we can loop through these Shape objects and call the `draw()` method. Due to the power of polymorphism, the correct draw() method will be determined and called at runtime for each instance in our Array (whether it is a `Circle` or `Square`). This is polymorphism and it is powerful because it allows to make our code more generic.
-
-## Primitive type vs Reference type
-
-The basic difference is that **primitive variables store the actual values**, whereas **reference variables store the addresses** of the objects they refer to.
-
-Reference:
-
-- https://stackoverflow.com/questions/8790809/whats-the-difference-between-primitive-and-reference-types
-
-## Pass by value vs pass by reference
-
-Pass by value is when you pass the actual value of the variable (the caller and callee have two independent variables with the same value. If the callee modifies the parameter variable, the effect is not visible to the caller)
-
-Pass by reference is when you pass the memory address to which this variable points (the caller and the callee use the same variable for the parameter. If the callee modifies the parameter variable, the effect is visible to the caller's variable)
-
-Java is pass by value. In the case of primitive types the actual value is passed. When we pass non-primitive types (objects), a new variable is created, and its value is the memory address of the object (or also called pass-references-by-value). 
-
-We can use that value to modify the object to which the memory address points, but if we reassign the variable holding this value to another object, then the original will not point to this new object -- it will still point to the old one since we are just changing the value of the variable that was passed in. 
-
 # Aggregation vs Composition and when to use which
 
 Simple rules:
@@ -93,27 +61,6 @@ We call association those relationships whose objects have an independent life c
 
 https://stackoverflow.com/questions/885937/what-is-the-difference-between-association-aggregation-and-composition
 
-# Interface vs Abstract and when to use which
-
-- A class `implements` an interface
-- A class `extends` an abstract class
-- A class can `extend` only one class but can `implement` any number of interfaces
-- Interface defines a contract that all implementors must follow
-- Abstract classes and interfaces cannot be instantiated
-- An interface can `extend` another interface
-- An abstract class can extends another abstract class or implement an interface
-- All variables in an interface are public and final by default
-- Abstract class may or may not provide an implementation to methods
-
-When to use abstract class:
-- Use an abstract class when you want to share code among several closely related classes 
-- You expect that classes that extend your abstract class have many common methods or fields
-
-When to use interface:
-- You expect that unrelated classes would implement your interface
-SQL basic commands, types of joins
-- You want to specify the behavior of a particular data type, but not concerned about who implements its behavior (e.g., we can have a method that requires an argument of type Database which is an interface that specifies all functionalities of a database instance.. for example, we don't care if instance is MySQL or PostgreSQL all we want to do is call db.close() and the connection should close).
-
 # Kafka
 
 Kafka is a highly scalable fault tolerant and distributed event streaming platform (see more on my Kafka post).
@@ -127,6 +74,8 @@ Kafka is a highly scalable fault tolerant and distributed event streaming platfo
 # NoSQL vs SQL and when to use which
 
 # Microservices
+
+# SQL basic commands, types of joins
 
 Microservices architecture refers to a technique that yields highly scalable, flexible applications by decomposing the application into discrete services that implement specific business functions. Unlike monolithic services which are interlinked and need to be scaled together, microservives are designed to be small and specialized (e.g., what previously used to be a functional call can now be a microservice). The benefit is that these services are "loosely coupled" and can be built, deployed, and scaled independently.
 
@@ -197,3 +146,78 @@ List: linear block in memory, can store primitive types, fixed in size
 Map: key value based data structure, guarantees O(1) look up (average case) can be O(n) in worst case (due to collisions -- when multiple keys may to same "bucket")
 ArrayList: can store non primitive types, fast lookup if you know index, expensive insertion / deletion O(n) because we may have to allocate / deallocate memory and move data around, resizes and shrink automatically for us
 LinkedList: O(1) insert and removal however O(n) lookup
+
+## What is abstraction?
+
+In programming, **abstraction** is the concept of hiding away unnecessary implementation details from the user. The goal is for users to only see the required information -- thereby reducing complexity on their end.
+
+In Java, we can use abstraction by leveraging **interfaces** or **abstract** classes.
+
+## What is an interface
+
+In Java, an interface is a construct that allows us to define some contract. Every entity that implements this interface is guaranteed to abide to this contract.
+
+One benefit of interfaces is that it allows us to follow the practice of **programming to an interface**. Programming to interfaces makes the code more robust, generic, and easier to maintain.
+
+For example: assume we have a method that as an argument takes an instance of a database to perform some work. Instead of making the argument type be of a specific database instance (e.g., S3 vs MySQL vs PostgreSQL) we can have the argument type be of type Database which is an **interface**. The database interface defines all the functionality that we would expect from any interface and the S3, MySQL, and PostgreSQL types would **implement** this interface. Since they all **implement** the `Database` interface (i.e., **contract**), they are all guaranteed to **support the same functionality** and thus allows us to swap them out at any point if, for example, we decided to pass an S3 instance instead of a MySQL instance.
+
+# Interface vs Abstract and when to use which
+
+- A class `implements` an interface
+- A class `extends` an abstract class
+- A class can `extend` only one class but can `implement` any number of interfaces
+- Interface defines a **contract** that all implementors must follow
+- **Abstract classes and interfaces cannot be instantiated**
+- An interface can `extend` another interface
+- An **abstract** class **can extend another abstract class** and **implement one or more interface**
+- All variables in an interface are public and final by default
+- Abstract class may or may not provide an implementation to methods
+
+When to use abstract class:
+- Use an abstract class when you want to share code among several closely related classes 
+- You expect that classes that extend your abstract class have many common methods or fields
+
+When to use interface:
+- You expect that unrelated classes would implement your interface
+- You want to specify the behavior of a particular data type, but not concerned about who implements its behavior (e.g., we can have a method that requires an argument of type Database which is an interface that specifies all functionalities of a database instance.. for example, we don't care if instance is MySQL or PostgreSQL all we want to do is call db.close() and the connection should close).
+
+## Pass by value vs pass by reference
+
+With **pass by value**, the compiler makes a **copy** of the variable you are passing and sends that copy to the caller. To be clear, because we are making a COPY of the variable, the variable's value is COPIED to the new one. Thus, the caller and callee have **two independent variables with the same value**. **IMPORTANT:** if the callee modifies the parameter variable, the effect is not visible to the caller.
+
+With pass by reference, the compiler literally takes the variable from the caller and passes it forward to the callee. Thus, the caller and the callee use the **same variable** for the parameter. **IMPORTANT:** if the callee modifies the parameter variable, the effect is visible to the caller's variable.
+
+Java is pass by value. 
+
+This means that the compiler WILL make a COPY of the variable we are passing.
+
+If the variable is a primitive type (a.k.a. "value types") (e.g., `int`, `char`, etc..) then the copy of the value **is the actual data itself**. Why you ask? Because, by definition, **a primitive data type holds the data within its own memory allocation**. So, when the compiler makes a copy of the variable, the result is a new variable with the same data as the old one.
+
+In the case the variable is a reference type (e.g., any `Object`) the compiler also makes a copy of the variable. HOWEVER, since reference type variables stores a **reference** to its data (vs the actual data itself -- as is the case with a primitive type) the value of the new variable is a COPY of the address to whatever the caller's variable was pointing to. Thus, the callers variable and the callees variable are both pointing to the SAME address in the heap. The implication here is that when the callee makes changes to that object at that address (that is pointed to by our variable) the caller WILL also see it. HOWEVER, since the callee does in the end have a different variable, if we change what the value of this variable is, the caller WILL NOT be affected. The callers variable will still point to the memory address it was pointing to before. 
+
+If the language was pass by reference, then the caller and callee would be working with the SAME VARIABLE, so if the callee reassigned the variable value then that would also be visible to the caller. C++ and C# support this type of functionality. Java, Python, and most other languages do not. 
+
+# Polymorphism
+
+- From Greek, "polymorphism" means "many forms"
+- Any Java object that can pass more than one IS-A test is considered to be polymorphic
+- Exposes a behavior enabling **runtime choice of method to be invoked**, allowing our code to be more generic
+- Polymorphism is based on inheritance
+- Two types of polymorphism in Java: __static polymorphism__ and __dynamic polymorphism__
+- __Static polymorphism__ happens at compile time an example is method overloading
+- __Dynamic polymorphism__ happens at runtime an example is method overriding
+
+Example:
+
+We are building an animation effect in which we want to have an explosion on the screen. The explosion should be made up of different shapes. We can support this using polymorphism by having a Shape class which has a `draw` method. We will also need a `Square` and `Circle` class that `extend Shape`. Both the `Circle` and `Square` class will override the `draw` implementation from `Shape`. Next we can initialize an `ArrayList` of `Shape` objects and populate it with instances of both `Squares` and `Circles`. This is possible because `Square` and `Circle` are both instances of Shape (`IS A` relationship test). In the rendering section of our code, we can loop through these Shape objects and call the `draw()` method. Due to the power of polymorphism, the correct draw() method will be determined and called at runtime for each instance in our Array (whether it is a `Circle` or `Square`). This is polymorphism and it is powerful because it allows to make our code more generic.
+
+## Primitive type vs Reference type
+
+A data type is a value type (a.k.a., primitive type) if it holds the data within its own memory allocation.
+
+A data type is a reference type if it stores a **reference** (i.e., **memory address**) to its data.
+
+Reference:
+
+- https://docs.microsoft.com/en-us/dotnet/visual-basic/programming-guide/language-features/data-types/value-types-and-reference-types
+- https://stackoverflow.com/questions/8790809/whats-the-difference-between-primitive-and-reference-types
