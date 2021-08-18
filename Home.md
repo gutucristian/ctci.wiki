@@ -221,3 +221,60 @@ Reference:
 
 - https://docs.microsoft.com/en-us/dotnet/visual-basic/programming-guide/language-features/data-types/value-types-and-reference-types
 - https://stackoverflow.com/questions/8790809/whats-the-difference-between-primitive-and-reference-types
+
+## Process vs Thread
+
+**Both** processes and threads **are independent sequences of execution.**
+
+The typical difference is that **threads (of the same process) run in a shared memory space**, while **processes run in separate memory spaces.**
+
+Reference:
+
+- https://stackoverflow.com/questions/200469/what-is-the-difference-between-a-process-and-a-thread
+
+## What is more efficient 100 processes to do some work or 100 threads?
+
+Vague question, I agree. “Better” must be better defined: is it better **robustness** or **better performance** ?
+
+### Better robustness ?
+
+The answer should be **100 processes**: if any of the process would fail, the others would continue to work.
+
+If you’d go for the threads, a bug on a single thread could corrupt the memory and cause the whole system to fail.
+
+### Better performance ?
+
+It depends on the processing capacity, and more precisely the number of CPUs and cores:
+
+In most of the cases the **100 threads** will outperform 100 processes, if there are not enough processors.
+
+(Remember number of processes we can have == number of cores we have available. Also (side note) 1 CPU may have more than 1 core available to it)
+
+Why? Because the threads as well as the processes would have to do context switches to share the processor:
+
+- For threads context switching is light. For processes context switching involves more overhead
+
+Of course, if you have enough processors to compensate this overhead, the 1000 processes could be a choice... unless
+they are not completely independent, and need to communicate, which could create a bottleneck in the system, for example due to IPC.
+
+Reference:
+
+- https://softwareengineering.stackexchange.com/questions/401752/multiprocessing-vs-multithreading
+
+## What is Closure in JavaScript?
+
+A closure gives you access to an outer function’s scope from an inner function
+
+```
+function init() {
+  var name = 'Mozilla'; // name is a local variable created by init
+  function displayName() { // displayName() is the inner function, a closure
+    alert(name); // use variable declared in the parent function
+  }
+  displayName();
+}
+
+init();
+```
+
+In above code, the function call successfully displays the value of the name variable, which is declared in its parent function.
